@@ -8,7 +8,7 @@
 - Environment: Windows; Python 3.14.3 is installed. Assignment recommends Python 3.11.
 - GitHub CLI is not installed. User supplied GitHub username `talhasajjad140` and repository `https://github.com/talhasajjad140/Ai-assignment.git`. Configured local author as `Talha Sajjad` / `talhasajjad140@gmail.com`; pushed Phase 0 commit `3b880e3` to `main`, which tracks `origin/main`. Push succeeded. Repository visibility is not verified from this environment.
 - Student details confirmed: Talha Sajjad, roll number 70175964, section B.
-- Last successful validation: C3 notebook preparation executed under Python 3.14.3 / PyTorch 2.12.0+cpu; all 7 code cells completed with no notebook errors, image-level split/statistics were checked, both decoder output shapes passed, and the caption-length figure was saved.
+- Latest full local notebook validation (Phase 5): A1, B3, and C3 each restarted and executed top-to-bottom under Python 3.14.3 with no notebook errors. A1/B3 results still match the report values. C3 ran its captions-only preparation and synthetic shape checks; image training correctly remained pending without the image archive and CUDA.
 
 ## Phase 1 — A1 Breast Cancer Diagnosis
 - Implemented and executed `A1_Breast_Cancer/A1_notebook.ipynb` using `load_breast_cancer()`; no raw dataset downloaded.
@@ -45,8 +45,15 @@
 - Compiled both PDFs with Tectonic and checked extracted page text and page counts. C3 report is pending actual GPU-run outputs; no placeholder results were written.
 - Updated `AI_DISCLOSURE.md` and included task-specific disclosure text in A1/B3 PDFs. The student still needs to independently review the content.
 
+## Phase 5 — Final QA (partial)
+- Restarted and executed all three notebooks from top to bottom. A1 used the built-in sklearn dataset; B3 used its local ignored CSV; C3 used the local captions-only file. All code cells have saved outputs and none ended in an exception.
+- Rechecked report page counts and section placement. A1 and B3 remain three pages each, with main content on pages 1–2 and disclosure/references on page 3. Their reported result values match the latest notebook outputs.
+- Checked required task folders, dataset instructions, report sources/PDFs for A1/B3, and figure artifacts. Confirmed the local B3 CSV and C3 captions are ignored and not tracked.
+- Updated the root README with working relative links, dataset sources/instructions, setup steps, AI disclosure, and actual completion limitations. Added the Kaggle CLI to direct dependencies because the C3 data instructions use it.
+- Phase 5 remains incomplete: C3 GPU results and report are unavailable; student review is outstanding; the existing history does not yet satisfy five meaningful commits per task.
+
 ## Outstanding
 - Run C3 in Google Colab with a GPU and the complete Flickr8k image archive; then bring the executed notebook and generated results back into the repository.
-- Python 3.11 environment is not installed; only Python 3.14.3 is available. Consider installing/configuring Python 3.11 before experiments to match the course environment.
+- Python 3.11 environment is not installed; only Python 3.14.3 is available. The three notebooks were rerun successfully with this environment, but Python 3.11 remains preferable to match the course recommendation.
 - Confirm repository visibility is Private in GitHub settings; GitHub CLI is unavailable here.
-- C3 Colab GPU training and its report remain outstanding. Final cross-task QA and the required five meaningful commits per task remain outstanding.
+- C3 Colab GPU training and its report remain outstanding. Student content review and the required five meaningful commits per task remain outstanding.
