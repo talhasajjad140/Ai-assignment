@@ -5,7 +5,7 @@
 **Section:** B  
 **Graded tasks:** A1, B3, C3
 
-Phase 0 setup is complete, and its setup commit has been pushed to the supplied GitHub repository. No models have been implemented or run yet; metrics and reports will be added only after execution and verification.
+Phase 0 setup and A1 implementation are complete. The A1 notebook was executed and its results saved; B3 and C3 have not started. Reports will be created in Phase 4 after their task notebooks run.
 
 | Task | Notebook | Report |
 |---|---|---|
