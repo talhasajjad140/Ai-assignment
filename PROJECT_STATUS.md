@@ -55,9 +55,14 @@
 - Verified at least five commits touch each task path: A1 (5), B3 (5), and C3 (5), including setup, implementation, validation, and report/output milestones.
 - C3's Colab-exported notebook lacks most `execution_count` metadata and the downloaded `output_results.zip` was not retained. Its inline outputs, runtime metadata, saved epoch logs, metrics, and figures were reviewed against the source code; local GPU replay was unavailable. This provenance limitation is disclosed in the README and AI disclosure.
 
+## Phase 6 — Submission
+- The user explicitly approved public submission and the `submission` tag.
+- The repository was already public when checked; GitHub's unauthenticated API reported `private=false`, and an unauthenticated GET of the repository page returned HTTP 200. No visibility change was made.
+- The annotated `submission` tag was pushed to `origin` at the final `main` revision. The tag message is `Final submission - AI101 ML Assignment`.
+- The remote is `https://github.com/talhasajjad140/Ai-assignment.git`; `main` is the submission branch. Confirm the rendered repository page in an incognito/private browser window before sharing it.
+
 ## Outstanding
-- Preserve the original Colab session/output archive if available for run provenance; C3 is not locally reproducible without the Flickr8k images and GPU.
-- Python 3.11 environment is not installed; only Python 3.14.3 is available. The three notebooks were rerun successfully with this environment, but Python 3.11 remains preferable to match the course recommendation.
-- Confirm repository visibility is Private in GitHub settings; GitHub CLI is unavailable here.
-- Student content review remains outstanding. Confirm the GitHub repository is private before continuing work; repository visibility was not verifiable here.
-- Do not change repository visibility or create the final `submission` tag until the user gives explicit approval.
+- The student should inspect and understand all notebook outputs, figures, examples, and report explanations before submission.
+- Preserve the original Colab session/output archive if available for run provenance; C3 is not locally reproducible without the Flickr8k images and GPU, and most code cells in the exported notebook have no execution-count metadata.
+- Python 3.11 is not installed; local A1/B3 runs used Python 3.14.3, while the submitted Colab output records Python 3.13.16.
+- Send the repository link, name, roll number, section, and task IDs A1/B3/C3 to the Class Representative and confirm the entry.
