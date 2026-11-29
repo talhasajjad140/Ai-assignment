@@ -276,11 +276,32 @@ def classification_metrics(truth, prediction, labels):
         "Macro-F1": f1_score(truth, prediction, labels=labels, average="macro", zero_division=0),
         "Weighted-F1": f1_score(truth, prediction, labels=labels, average="weighted", zero_division=0),
         "Ordinal MAE (stars)": mean_absolute_error(truth, prediction),
-    }
+}
 
-best_test_estimator = best_estimator.__class__(**best_estimator.get_params())
-best_test_estimator.fit(X_train_combined, y_train)
-test_prediction = best_test_estimator.predict(X_test_combined)
+# For each model family, select its configuration using validation macro-F1 only,
+# then evaluate that fixed configuration once on the common test set.
+family_best = {}
+for candidate in fitted_candidates:
+    model_name, params, estimator, val_macro_f1 = candidate
+    if model_name not in family_best or val_macro_f1 > family_best[model_name][3]:
+        family_best[model_name] = candidate
+
+test_model_predictions = {}
+test_model_rows = []
+for model_name, (selected_name, params, estimator, val_macro_f1) in family_best.items():
+    prediction = estimator.predict(X_test_combined)
+    test_model_predictions[model_name] = prediction
+    test_model_rows.append({
+        "Model": model_name,
+        "Validation macro-F1": val_macro_f1,
+        "Selected settings": params,
+        **classification_metrics(y_test, prediction, labels=[1, 2, 3, 4, 5]),
+    })
+model_test_table = pd.DataFrame(test_model_rows).sort_values("Macro-F1", ascending=False).reset_index(drop=True)
+print("Validation-selected configuration per model family, evaluated once on the common test split:")
+display(model_test_table.round(4))
+
+test_prediction = test_model_predictions[best_name]
 five_class_metrics = classification_metrics(y_test, test_prediction, labels=[1, 2, 3, 4, 5])
 print("Selected model test metrics:")
 display(pd.DataFrame([five_class_metrics], index=[best_name]).round(4))

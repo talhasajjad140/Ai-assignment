@@ -26,7 +26,7 @@
 - Cleaned 23,486 source rows by removing 845 blank-review rows; retained 22,641. Joined review title and text. Stratified seed-42 split: 15,848 train / 3,396 validation / 3,397 test.
 - Excluded `Recommended IND`, clothing IDs, and row index from model inputs. Training-only preprocessing produced 12,000 TF-IDF terms plus structured features.
 - Validation macro-F1 selected balanced Logistic Regression (C=1.0), 0.4914. Validation comparison showed balanced weighting improved macro-F1 over no weighting for each model family.
-- Five-class test metrics: accuracy 0.6350, macro-F1 0.4935, weighted-F1 0.6459, ordinal MAE 0.4513 stars. Per-class recall and the 5×5 confusion matrix are in the notebook.
+- Test-set comparison now evaluates one configuration selected by validation macro-F1 from each model family: Logistic Regression (accuracy 0.6350, macro-F1 0.4935, weighted-F1 0.6459, ordinal MAE 0.4513), Linear SVM (0.6459, 0.4643, 0.6419, 0.4475), and Random Forest (0.5820, 0.4299, 0.5892, 0.5690). The notebook was rerun with all 7 cells successful and no errors. Per-class recall and the 5×5 confusion matrix are for the validation-selected overall model.
 - Test ablation macro-F1: structured 0.2023, text 0.4919, combined 0.4935; combining structured features increased macro-F1 by 0.0017 over text-only on this split.
 - Three-class test: accuracy 0.8154, macro-F1 0.6512, weighted-F1 0.8294; negative/neutral/positive recalls were 0.6085 / 0.5590 / 0.8850. This uses different labels than the five-class task.
 - Printed three sanitized test errors with plausible, non-causal explanations. B3 report is deferred to Phase 4; student review of code, error explanations, and examples remains necessary.
