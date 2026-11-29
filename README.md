@@ -5,7 +5,7 @@
 **Section:** B  
 **Graded tasks:** A1, B3, C3
 
-Phase 0 setup is in progress. No models have been implemented or run yet; metrics and reports will be added only after execution and verification.
+Phase 0 setup is complete, and its setup commit has been pushed to the supplied GitHub repository. No models have been implemented or run yet; metrics and reports will be added only after execution and verification.
 
 | Task | Notebook | Report |
 |---|---|---|
