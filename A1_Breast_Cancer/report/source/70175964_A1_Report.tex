@@ -1,0 +1,120 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{array}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\begin{document}
+\title{A1: Breast Cancer Diagnosis from Cell-Nucleus Measurements}
+\author{\IEEEauthorblockN{Talha Sajjad}
+\IEEEauthorblockA{Roll No. 70175964 \quad Section B\\
+University of Lahore, AI-101\\
+Repository: \url{https://github.com/talhasajjad140/Ai-assignment}}}
+\maketitle
+\begin{abstract}
+We compare three classifiers for malignant-versus-benign diagnosis using a stratified holdout and training-only five-fold tuning. RBF SVM led on cross-validation F1; an out-of-fold-selected threshold retained at least 0.95 malignant recall on the test split, with one additional false positive.
+\end{abstract}
+
+\section{Introduction}
+Cell-nucleus measurements from fine-needle aspirate images support automated breast-mass diagnosis. Because a missed malignancy is costly, we evaluate malignant recall and F1 alongside accuracy and ROC-AUC.
+
+\section{Problem Statement}
+Given a 30-dimensional vector of nucleus measurements, predict a binary diagnosis. Malignant is the positive class; success is judged by malignant recall/F1 and ROC-AUC, with false negatives carrying greater cost than false positives.
+
+\section{Dataset Used}
+We used the Wisconsin Diagnostic Breast Cancer data distributed by scikit-learn, originating from the UCI repository. It contains real-valued mean, standard-error, and worst measurements for ten nucleus properties. UCI lists 569 records, 30 features, no missing values, and a CC BY 4.0 license [1]. The sklearn encoding is 0=malignant and 1=benign; this notebook remaps malignant to 1. No rows were removed.
+
+\section{Dataset Statistics}
+\begin{table}[!t]
+\caption{A1 dataset and split statistics.}
+\label{tab:a1stats}
+\centering\scriptsize
+\begin{tabular}{lr}
+\toprule
+Property & Value\\
+\midrule
+Samples / numeric features & 569 / 30\\
+Benign / malignant & 357 / 212\\
+Missing feature values & 0\\
+Train / test & 455 / 114\\
+Train/test proportions & 80\% / 20\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../../figures/a1_dataset_eda.png}
+\caption{Training-split class counts and selected feature distributions. Box-plot axes show measurements in the dataset's original units.}
+\label{fig:a1eda}
+\end{figure}
+
+\section{Methodology}
+\subsection{Learning Setting}
+Supervised binary classification compares Logistic Regression (baseline), RBF SVM, and Random Forest. Standardization is fit inside each training-fold pipeline; the tree model uses the same pipeline interface.
+\subsection{Data Split Approach}
+We used a stratified 80/20 train/test split (seed 42). GridSearchCV used five-fold stratified CV on training data only. The test split was reserved for final evaluation. The malignant label was encoded as positive throughout.
+\subsection{Parameter Settings}
+All searches maximized malignant-class F1. Selected parameters are shown with the actual search spaces.
+\begin{table*}[!t]
+\caption{A1 hyperparameter search and selected settings.}
+\label{tab:a1params}
+\centering\scriptsize
+\begin{tabular}{p{0.16\textwidth}p{0.49\textwidth}p{0.25\textwidth}}
+\toprule
+Model & Search space & Selected\\
+\midrule
+Logistic Regression & $C\in\{0.01,0.1,1,10\}$; class weight $\in\{\text{none},\text{balanced}\}$ & $C=0.1$, balanced\\
+RBF SVM & $C\in\{0.1,1,10\}$; $\gamma\in\{\text{scale},0.01,0.1\}$; class weight as above & $C=10$, $\gamma=0.01$, balanced\\
+Random Forest & estimators $\in\{200,400\}$; depth $\in\{\text{None},5,10\}$; class weight as above & 400 trees, depth 5, balanced\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Results and Analysis}
+\subsection{Results}
+Each tuned family was evaluated once on the same held-out split. Table~\ref{tab:a1results} reports CV malignant F1 (mean$\pm$SD) and test metrics.
+\begin{table*}[!t]
+\caption{Five-fold training CV and held-out test performance (malignant positive).}
+\label{tab:a1results}
+\centering\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & CV F1 mean$\pm$SD & Accuracy & Precision & Recall & F1 & ROC-AUC\\
+\midrule
+Logistic Regression & $0.9674\pm0.0109$ & 0.9912 & 1.0000 & 0.9762 & 0.9880 & 0.9977\\
+RBF SVM & $0.9730\pm0.0116$ & 0.9912 & 1.0000 & 0.9762 & 0.9880 & 0.9970\\
+Random Forest & $0.9500\pm0.0201$ & 0.9649 & 0.9750 & 0.9286 & 0.9512 & 0.9974\\
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../../figures/a1_test_confusion_roc.png}
+\caption{Best-by-CV model confusion matrix and ROC curves on the untouched test split. Axes show false/true positive rates and diagnosis counts.}
+\label{fig:a1test}
+\end{figure}
+
+\subsection{Analysis}
+RBF SVM led on training CV F1, while Logistic Regression and SVM tied on test F1. Accuracy alone hides the cost of missed cancers: a majority-benign classifier would reach 0.6274 accuracy while missing every malignant case. Lowering a threshold can reduce false negatives while increasing false positives. For the RBF SVM, the threshold was selected from training out-of-fold scores at a 0.98 recall target. On test, recall was 0.9762; precision fell from 1.0000 to 0.9762, false negatives stayed at 1, and false positives rose from 0 to 1.
+
+Training-split permutation importance ranked worst texture, worst symmetry, radius error, worst area, and worst concavity highest. There were 21 feature pairs with $|r|\geq0.90$, including mean radius/perimeter (0.998). Removing six highly correlated features (24 retained) changed test F1 from 0.9880 to 0.9756 and ROC-AUC from 0.9970 to 0.9960. These importance scores describe model sensitivity, not causal effects.
+
+\section{Conclusion}
+RBF SVM provided the strongest cross-validated malignant F1 and high test recall. The threshold study made the precision cost visible, while the correlated-feature check showed a small performance decrease after feature reduction.
+
+\clearpage
+\section{AI Use Disclosure}
+OpenAI Codex assisted with repository setup, all A1 notebook Markdown/code cells (data inspection, EDA, pipelines/CV, test metrics, threshold analysis, feature importance, and correlation analysis), and this report's wording and layout. The notebook was executed locally; the report values were checked against its saved outputs during drafting. The student must independently review the code, values, and explanations and be able to explain them in a viva. No experiment or metric was invented.
+
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{uci} W. Wolberg, O. Mangasarian, N. Street, and W. Street, ``Breast Cancer Wisconsin (Diagnostic),'' UCI Machine Learning Repository, 1993, doi: 10.24432/C5DW2B. [Online]. Available: \url{https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic}. CC BY 4.0.
+\bibitem{sklearn} Scikit-learn developers, ``Breast cancer Wisconsin (diagnostic) dataset,'' `sklearn.datasets.load\_breast\_cancer' documentation. [Online]. Available: \url{https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html}.
+\bibitem{pedregosa} F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \emph{Journal of Machine Learning Research}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}

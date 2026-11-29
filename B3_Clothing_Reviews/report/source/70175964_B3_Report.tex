@@ -1,0 +1,131 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{array}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\begin{document}
+\title{B3: Predicting Star Ratings of E-Commerce Clothing Reviews}
+\author{\IEEEauthorblockN{Talha Sajjad}
+\IEEEauthorblockA{Roll No. 70175964 \quad Section B\\
+University of Lahore, AI-101\\
+Repository: \url{https://github.com/talhasajjad140/Ai-assignment}}}
+\maketitle
+
+\section{Introduction}
+Predicting review star ratings can summarize customer feedback for apparel teams. We compare text and structured features with three classifiers and test whether coarser sentiment labels improve class-level performance.
+
+\section{Problem Statement}
+Given a review and permitted customer/product metadata, predict an ordinal rating $y\in\{1,2,3,4,5\}$. Macro-F1 is the primary metric because ratings are imbalanced; ordinal MAE measures star-distance error. \texttt{Recommended IND} is excluded because it is recorded alongside the rating and leaks contemporaneous outcome information.
+
+\section{Dataset Used}
+The Kaggle Women's E-Commerce Clothing Reviews dataset contains anonymized customer reviews and product taxonomy; the dataset card lists CC0 Public Domain [1]. We dropped blank review bodies and concatenated title and body. The downloaded CSV had an extra unnamed row-index field, which was discarded. We excluded that index, Clothing ID, and \texttt{Recommended IND} from all inputs.
+
+\section{Dataset Statistics}
+\begin{table}[!t]
+\caption{B3 data after cleaning and split.}
+\label{tab:b3stats}\centering\scriptsize
+\begin{tabular}{lr}
+\toprule
+Property & Value\\
+\midrule
+Rows before / after cleaning & 23,486 / 22,641\\
+Blank review rows removed & 845\\
+Features & text + 3 numeric + 3 categorical\\
+TF-IDF terms (training fit) & 12,000\\
+Ratings 1/2/3/4/5 & 821 / 1,549 / 2,823 / 4,908 / 12,540\\
+Missing taxonomy values & 13 in each category\\
+Train / validation / test & 15,848 / 3,396 / 3,397\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../../figures/b3_dataset_eda.png}
+\caption{Rating counts, review length by rating, age distribution, and rating mix by department.}
+\label{fig:b3eda}
+\end{figure}
+
+\section{Methodology}
+\subsection{Learning Setting}
+We trained multinomial Logistic Regression, Linear SVM, and Random Forest. Text uses word uni-/bigrams (TF-IDF, 12,000 terms); structured inputs are Age, $\log(1+\text{feedback count})$, review length, and one-hot Division/Department/Class. Numeric imputation/scaling, category imputation/encoding, and TF-IDF vocabulary fitting use training data only. \texttt{Recommended IND} is never an input.
+\subsection{Data Split Approach}
+Seed 42 stratified the 70/15/15 train/validation/test split. Validation macro-F1 selected the configuration; the held-out test set was used once for final model comparison and ablation.
+\subsection{Parameter Settings}
+Both linear models searched $C\in\{0.5,1,2\}$ and class weight $\in\{\text{none},\text{balanced}\}$. Random Forest used 100 trees, depth 20, leaf size 5, max-features 0.03, max-samples 0.8, and compared both weights.
+\begin{table}[!t]
+\caption{Validation-selected settings and validation macro-F1.}
+\label{tab:b3params}\centering\scriptsize
+\begin{tabular}{p{0.28\columnwidth}p{0.44\columnwidth}r}
+\toprule
+Model & Selected setting & Val. F1\\
+\midrule
+Logistic Regression & $C=1$, balanced & 0.4914\\
+Linear SVM & $C=0.5$, balanced & 0.4725\\
+Random Forest & 100 trees, depth 20, balanced & 0.4313\\
+\bottomrule
+\end{tabular}
+\end{table}
+Balanced weighting raised each family's best validation macro-F1 versus no weighting: LR 0.4274 to 0.4914, SVM 0.4389 to 0.4725, RF 0.2194 to 0.4313.
+
+\section{Results and Analysis}
+\subsection{Results}
+Table~\ref{tab:b3results} compares validation-selected configurations on the same test set. The overall validation winner (Logistic Regression) is used for feature ablation and three-class reframing.
+\begin{table}[!t]
+\caption{Five-class test results.}
+\label{tab:b3results}\centering\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Model & Acc. & Macro-F1 & Wtd.-F1 & Ord. MAE\\
+\midrule
+Logistic Regression & 0.6350 & 0.4935 & 0.6459 & 0.4513\\
+Linear SVM & 0.6459 & 0.4643 & 0.6419 & 0.4475\\
+Random Forest & 0.5820 & 0.4299 & 0.5892 & 0.5690\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{../../figures/b3_test_confusion_5class.png}
+\caption{Five-class confusion matrix for validation-selected Logistic Regression on the test set.}
+\label{fig:b3cm}
+\end{figure}
+\begin{table}[!t]
+\caption{Test ablation with the selected Logistic Regression configuration.}
+\label{tab:b3ablation}\centering\scriptsize
+\begin{tabular}{lrrr}
+\toprule
+Features & Accuracy & Macro-F1 & Ord. MAE\\
+\midrule
+Structured only & 0.2800 & 0.2023 & 1.4754\\
+Text only & 0.6314 & 0.4919 & 0.4545\\
+Combined & 0.6350 & 0.4935 & 0.4513\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analysis}
+Test recall for ratings 1--5 was 0.4959, 0.3448, 0.4505, 0.4939, and 0.7767. The largest confusion was 5$\to$4 (347), then 4$\to$5 (206); neighboring stars dominate, consistent with subjective boundaries. Structured features alone were weak; adding them to text raised macro-F1 by 0.0017, a small gain on this split.
+
+For the three-class model (negative 1--2, neutral 3, positive 4--5), test accuracy was 0.8154, macro-F1 0.6512, weighted-F1 0.8294; recalls were 0.6085/0.5590/0.8850. Coarser labels may aid broad sentiment triage, but hide adjacent-star detail, and the macro-F1 values are not directly comparable across different target definitions.
+
+Three sanitized test errors illustrate ambiguity: (i) a true 5 predicted 4 praises a chemise but notes its skirt is longer than expected; (ii) a true 4 predicted 5 uses emphatic praise and says the fit is ideal; (iii) a true 2 predicted 4 is titled ``Too sheer'' and warns against the top, but also contains ``great.'' These plausible explanations are not causal; the linear TF-IDF model may miss negation and mixed sentiment.
+
+\section{Conclusion}
+Text supplied nearly all predictive value, while structured features gave only a small additional macro-F1 gain. Three-class framing improved broad-category scores on this test split but trades away rating detail.
+
+\clearpage
+\section{AI Use Disclosure}
+OpenAI Codex assisted with repository setup, all A1 and B3 notebook Markdown/code cells, and this report's wording and layout. The notebooks were executed locally; report values were checked against their saved outputs during drafting. The student must independently review the code, values, sanitized examples, and explanations and be able to explain them in a viva. No experiment or metric was invented. C3 notebook preparation was also AI-assisted; its GPU training remains pending and no C3 results are reported here.
+
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{kaggle} nicapotato, ``Women's E-Commerce Clothing Reviews,'' Kaggle, CC0: Public Domain. [Online]. Available: \url{https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews}.
+\bibitem{pedregosa} F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \emph{Journal of Machine Learning Research}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
