@@ -293,6 +293,26 @@ print(f"Training OOF selected threshold: {selected_threshold:.6g} (default={defa
 print(f"Test malignant recall at selected threshold: {recall_score(y_test, threshold_prediction):.4f}")
 print(f"False negatives: {default_fn} -> {adj_fn} ({adj_fn-default_fn:+d}); false positives: {default_fp} -> {adj_fp} ({adj_fp-default_fp:+d})")
 print(f"Precision change at selected threshold: {precision_score(y_test, threshold_prediction, zero_division=0)-precision_score(y_test, best_default_prediction, zero_division=0):+.4f}")
+
+# Threshold trade-off is estimated on training out-of-fold scores only.
+threshold_grid = np.unique(np.quantile(oof_score, np.linspace(0, 1, 301)))
+oof_precision, oof_recall = [], []
+for threshold in threshold_grid:
+    pred = (oof_score >= threshold).astype(int)
+    oof_precision.append(precision_score(y_train, pred, zero_division=0))
+    oof_recall.append(recall_score(y_train, pred, zero_division=0))
+fig, ax = plt.subplots(figsize=(7, 4.5))
+ax.plot(threshold_grid, oof_precision, label="OOF precision")
+ax.plot(threshold_grid, oof_recall, label="OOF malignant recall")
+ax.axvline(default_threshold, color="gray", linestyle="--", label="Default threshold")
+ax.axvline(selected_threshold, color="black", linestyle=":", label=f"Selected OOF threshold={selected_threshold:.3f}")
+ax.axhline(oof_recall_target, color="firebrick", linestyle="--", alpha=0.7, label="OOF recall target")
+ax.set(xlabel="Decision threshold (OOF score)", ylabel="Training out-of-fold metric", ylim=(-0.02, 1.02),
+       title="Threshold trade-off on training out-of-fold predictions")
+ax.legend(fontsize=8)
+fig.tight_layout()
+fig.savefig(FIGURES / "a1_oof_threshold_tradeoff.png", dpi=180, bbox_inches="tight")
+plt.show()
 """),
     md("### Feature importance and correlated-feature check\n\nFor model-independent interpretation, permutation importance is computed on the training split (so the held-out test set remains reserved for evaluation). Importance is predictive association, not a causal claim. Highly correlated features are identified using training-only correlations; for the compact-feature comparison we keep one representative from each group at |r| ≥ 0.95, refit the selected model with its chosen settings, and compare once on the same test set."),
     code(r"""

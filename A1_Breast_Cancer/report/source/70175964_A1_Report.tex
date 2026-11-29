@@ -100,7 +100,7 @@ Random Forest & $0.9500\pm0.0201$ & 0.9649 & 0.9750 & 0.9286 & 0.9512 & 0.9974\\
 \end{figure}
 
 \subsection{Analysis}
-RBF SVM led on training CV F1, while Logistic Regression and SVM tied on test F1. Accuracy alone hides the cost of missed cancers: a majority-benign classifier would reach 0.6274 accuracy while missing every malignant case. Lowering a threshold can reduce false negatives while increasing false positives. For the RBF SVM, the threshold was selected from training out-of-fold scores at a 0.98 recall target. On test, recall was 0.9762; precision fell from 1.0000 to 0.9762, false negatives stayed at 1, and false positives rose from 0 to 1.
+RBF SVM led on training CV F1, while Logistic Regression and SVM tied on test F1. Accuracy alone hides the cost of missed cancers: a majority-benign classifier would reach 0.6274 accuracy while missing every malignant case. Lowering a threshold can reduce false negatives while increasing false positives. For the RBF SVM, the threshold $-0.291395$ was selected from training out-of-fold scores at a 0.98 recall target. On test, recall was 0.9762; precision fell from 1.0000 to 0.9762, false negatives stayed at 1, and false positives rose from 0 to 1.
 
 Training-split permutation importance ranked worst texture, worst symmetry, radius error, worst area, and worst concavity highest. There were 21 feature pairs with $|r|\geq0.90$, including mean radius/perimeter (0.998). Removing six highly correlated features (24 retained) changed test F1 from 0.9880 to 0.9756 and ROC-AUC from 0.9970 to 0.9960. These importance scores describe model sensitivity, not causal effects.
 
