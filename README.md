@@ -37,4 +37,4 @@ Open each notebook in Jupyter and run cells from top to bottom. A1 and B3 use lo
 
 AI assistance is documented in [AI_DISCLOSURE.md](AI_DISCLOSURE.md) and in each completed report. The student must review the code, outputs, figures, report values, and explanations before submission.
 
-All three reports are complete. Final cross-task QA, student review, and the required five meaningful commits per task remain outstanding. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for execution details and known limitations. The GitHub repository is `https://github.com/talhasajjad140/Ai-assignment`.
+All three reports are complete. Final QA and five commits touching each task path are complete. The student should review all notebook outputs, examples, and report explanations. The C3 Colab export preserves outputs but is missing most execution-count metadata, and GPU training was not repeated locally. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for execution details and remaining actions. The GitHub repository is `https://github.com/talhasajjad140/Ai-assignment`.

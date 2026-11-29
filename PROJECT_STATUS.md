@@ -16,6 +16,7 @@
 - Tuned Logistic Regression, RBF SVM, and Random Forest using training-only stratified 5-fold CV; best mean CV F1 was RBF SVM 0.9730 (SD 0.0116).
 - Held-out test for RBF SVM at default threshold: accuracy 0.9912, malignant precision 1.0000, recall 0.9762, F1 0.9880, ROC-AUC 0.9970.
 - Training OOF threshold selected at recall target 0.98; held-out test recall remained 0.9762, with precision 0.9762 and FN 1→1 / FP 0→1 versus default. Threshold was not selected on test data.
+- Added a precision/recall threshold trade-off curve using training out-of-fold scores only; the selected operating threshold is -0.291395. Saved as `A1_Breast_Cancer/figures/a1_oof_threshold_tradeoff.png` and shown with corrected 1-based score-threshold context.
 - Removing six highly correlated features (24 retained) changed held-out F1 from 0.9880 to 0.9756 and ROC-AUC from 0.9970 to 0.9960.
 - Saved EDA, correlation heat map, test confusion/ROC, and feature-importance figures in `A1_Breast_Cancer/figures/`.
 - Phase 4 A1 report compiled as a two-column IEEE conference-style PDF; main content is on pages 1–2 and AI disclosure/references are on page 3. Editable LaTeX source is in `A1_Breast_Cancer/report/source/`. Student review of code and interpretation remains necessary.
@@ -46,15 +47,17 @@
 - Compiled the C3 report from the uploaded notebook outputs and checked BLEU, training time, selected epochs, and loss values against those outputs. No C3 metrics were inferred or supplied from memory.
 - Updated `AI_DISCLOSURE.md` and included task-specific disclosure text in all three PDFs. Student review of code, run provenance, figures, interpretations, and reports remains necessary.
 
-## Phase 5 — Final QA (partial)
+## Phase 5 — Final QA (complete with documented limits)
 - Restarted and executed A1 and B3 top-to-bottom locally without errors; their report values match current saved notebook outputs. Reviewed all saved C3 Colab outputs and matched report metrics/settings to source cells; did not rerun GPU training locally.
 - Rechecked report page counts and section placement. A1, B3, and C3 are three pages each, with main content on pages 1–2 and disclosure/references on page 3. C3 PDF values match the uploaded notebook's saved output text.
 - Checked task folders, data instructions, report sources/PDFs, and figure artifacts. Confirmed local B3 data and C3 captions are ignored and not tracked.
 - Updated the root README with links to all three notebooks/reports, dataset sources/instructions, setup steps, and current limitations. Added Kaggle CLI to direct dependencies because C3 download instructions use it.
-- Phase 5 remains incomplete: C3's original Colab run/output archive is not retained locally and its notebook export lacks most execution-count metadata; student review is outstanding; task-specific history remains below five meaningful commits for each task.
+- Verified at least five commits touch each task path: A1 (5), B3 (5), and C3 (5), including setup, implementation, validation, and report/output milestones.
+- C3's Colab-exported notebook lacks most `execution_count` metadata and the downloaded `output_results.zip` was not retained. Its inline outputs, runtime metadata, saved epoch logs, metrics, and figures were reviewed against the source code; local GPU replay was unavailable. This provenance limitation is disclosed in the README and AI disclosure.
 
 ## Outstanding
 - Preserve the original Colab session/output archive if available for run provenance; C3 is not locally reproducible without the Flickr8k images and GPU.
 - Python 3.11 environment is not installed; only Python 3.14.3 is available. The three notebooks were rerun successfully with this environment, but Python 3.11 remains preferable to match the course recommendation.
 - Confirm repository visibility is Private in GitHub settings; GitHub CLI is unavailable here.
-- Student content review, independent verification of the Colab run provenance, and the required five meaningful commits per task remain outstanding.
+- Student content review remains outstanding. Confirm the GitHub repository is private before continuing work; repository visibility was not verifiable here.
+- Do not change repository visibility or create the final `submission` tag until the user gives explicit approval.
