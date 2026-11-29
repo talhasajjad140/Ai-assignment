@@ -5,7 +5,7 @@
 **Section:** B  
 **Graded tasks:** A1, B3, C3
 
-Phase 0 setup and A1/B3 implementations are complete. Both notebooks were executed and their outputs saved. C3 has not started. Reports will be created in Phase 4 after all task notebooks run.
+Phase 0 setup and A1/B3 implementations are complete. The C3 notebook and Colab workflow are prepared; its GPU training and evaluation remain pending. Reports will be created in Phase 4 after all task notebooks run and results are available.
 
 | Task | Notebook | Report |
 |---|---|---|

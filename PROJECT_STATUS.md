@@ -8,7 +8,7 @@
 - Environment: Windows; Python 3.14.3 is installed. Assignment recommends Python 3.11.
 - GitHub CLI is not installed. User supplied GitHub username `talhasajjad140` and repository `https://github.com/talhasajjad140/Ai-assignment.git`. Configured local author as `Talha Sajjad` / `talhasajjad140@gmail.com`; pushed Phase 0 commit `3b880e3` to `main`, which tracks `origin/main`. Push succeeded. Repository visibility is not verified from this environment.
 - Student details confirmed: Talha Sajjad, roll number 70175964, section B.
-- Last successful validation: A1 notebook executed top-to-bottom under Python 3.14.3 / scikit-learn 1.9.1 with all 9 code cells executed, no notebook errors, and 4 saved figures.
+- Last successful validation: C3 notebook preparation executed under Python 3.14.3 / PyTorch 2.12.0+cpu; all 7 code cells completed with no notebook errors, image-level split/statistics were checked, both decoder output shapes passed, and the caption-length figure was saved.
 
 ## Phase 1 — A1 Breast Cancer Diagnosis
 - Implemented and executed `A1_Breast_Cancer/A1_notebook.ipynb` using `load_breast_cancer()`; no raw dataset downloaded.
@@ -29,9 +29,19 @@
 - Five-class test metrics: accuracy 0.6350, macro-F1 0.4935, weighted-F1 0.6459, ordinal MAE 0.4513 stars. Per-class recall and the 5×5 confusion matrix are in the notebook.
 - Test ablation macro-F1: structured 0.2023, text 0.4919, combined 0.4935; combining structured features increased macro-F1 by 0.0017 over text-only on this split.
 - Three-class test: accuracy 0.8154, macro-F1 0.6512, weighted-F1 0.8294; negative/neutral/positive recalls were 0.6085 / 0.5590 / 0.8850. This uses different labels than the five-class task.
-- Printed three sanitized test errors with plausible, non-causal explanations. A1 report is deferred to Phase 4; student review of code, error explanations, and examples remains necessary.
+- Printed three sanitized test errors with plausible, non-causal explanations. B3 report is deferred to Phase 4; student review of code, error explanations, and examples remains necessary.
+
+## Phase 3 — C3 Image Captioning (GPU run pending)
+- Checked local hardware: PyTorch 2.12.0+cpu, no CUDA/GPU. Did not download the 1.12 GB image archive or claim local training.
+- Downloaded only the official Kaggle `captions.txt` archive to local ignored data for preparation validation; images are not present locally and raw captions are ignored by Git.
+- Executed C3 notebook preparation cells successfully: verified 8,091 image IDs, 40,455 captions, exactly five captions per image; generated disjoint 6,000/1,000/1,091 image-level splits (seed 42).
+- Training-only vocabulary: 7,469 lexical tokens before minimum frequency 5; 2,553 after threshold (2,557 including four special tokens). Maximum sequence length is 39 including start/end.
+- Defined frozen ImageNet ResNet-50 feature caching, merge LSTM, spatial-attention LSTM, early stopping/checkpointing, greedy/beam decoding, corpus BLEU, diversity, and six-image error examples. Both decoder forward shapes passed a synthetic tensor sanity check.
+- Local notebook run executed all 7 code cells with no errors and saved the caption-length figure. The training cell correctly reports training pending because the image directory is absent and no CUDA device is available.
+- **Phase 3 is not complete until the full Colab GPU run produces actual losses, training times, BLEU scores, diversity values, and six image examples.**
 
 ## Outstanding
+- Run C3 in Google Colab with a GPU and the complete Flickr8k image archive; then bring the executed notebook and generated results back into the repository.
 - Python 3.11 environment is not installed; only Python 3.14.3 is available. Consider installing/configuring Python 3.11 before experiments to match the course environment.
 - Confirm repository visibility is Private in GitHub settings; GitHub CLI is unavailable here.
-- C3 implementation has not begun.
+- Reports, final cross-task QA, and the required five meaningful commits per task remain outstanding.

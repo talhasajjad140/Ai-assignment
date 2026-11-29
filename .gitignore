@@ -13,6 +13,11 @@ data/
 *.pkl
 *.joblib
 *.cache
+*.npy
+*.npz
+*/cache/
+*/feature_cache/
+*/checkpoints/
 __pycache__/
 .ipynb_checkpoints/
 
