@@ -20,7 +20,18 @@
 - Saved EDA, correlation heat map, test confusion/ROC, and feature-importance figures in `A1_Breast_Cancer/figures/`.
 - A1 report is deferred to Phase 4. Student review of code and interpretation remains necessary.
 
+## Phase 2 — B3 Clothing Reviews
+- Downloaded the official Kaggle public dataset archive to a temporary location and extracted the CSV into the ignored `B3_Clothing_Reviews/data/raw/` directory. Raw data is not staged for Git.
+- Executed `B3_Clothing_Reviews/B3_notebook.ipynb` top-to-bottom: all 7 code cells completed with no notebook errors; 3 figures were saved.
+- Cleaned 23,486 source rows by removing 845 blank-review rows; retained 22,641. Joined review title and text. Stratified seed-42 split: 15,848 train / 3,396 validation / 3,397 test.
+- Excluded `Recommended IND`, clothing IDs, and row index from model inputs. Training-only preprocessing produced 12,000 TF-IDF terms plus structured features.
+- Validation macro-F1 selected balanced Logistic Regression (C=1.0), 0.4914. Validation comparison showed balanced weighting improved macro-F1 over no weighting for each model family.
+- Five-class test metrics: accuracy 0.6350, macro-F1 0.4935, weighted-F1 0.6459, ordinal MAE 0.4513 stars. Per-class recall and the 5×5 confusion matrix are in the notebook.
+- Test ablation macro-F1: structured 0.2023, text 0.4919, combined 0.4935; combining structured features increased macro-F1 by 0.0017 over text-only on this split.
+- Three-class test: accuracy 0.8154, macro-F1 0.6512, weighted-F1 0.8294; negative/neutral/positive recalls were 0.6085 / 0.5590 / 0.8850. This uses different labels than the five-class task.
+- Printed three sanitized test errors with plausible, non-causal explanations. A1 report is deferred to Phase 4; student review of code, error explanations, and examples remains necessary.
+
 ## Outstanding
 - Python 3.11 environment is not installed; only Python 3.14.3 is available. Consider installing/configuring Python 3.11 before experiments to match the course environment.
 - Confirm repository visibility is Private in GitHub settings; GitHub CLI is unavailable here.
-- B3 and C3 implementation have not begun.
+- C3 implementation has not begun.

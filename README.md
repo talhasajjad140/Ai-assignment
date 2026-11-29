@@ -5,7 +5,7 @@
 **Section:** B  
 **Graded tasks:** A1, B3, C3
 
-Phase 0 setup and A1 implementation are complete. The A1 notebook was executed and its results saved; B3 and C3 have not started. Reports will be created in Phase 4 after their task notebooks run.
+Phase 0 setup and A1/B3 implementations are complete. Both notebooks were executed and their outputs saved. C3 has not started. Reports will be created in Phase 4 after all task notebooks run.
 
 | Task | Notebook | Report |
 |---|---|---|
