@@ -1,0 +1,98 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{array}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\begin{document}
+\title{C3: Image Captioning with a CNN Encoder and an LSTM Decoder}
+\author{\IEEEauthorblockN{Talha Sajjad}
+\IEEEauthorblockA{Roll No. 70175964 \quad Section B\\
+University of Lahore, AI-101\\
+Repository: \url{https://github.com/talhasajjad140/Ai-assignment}}}
+\maketitle
+
+\section{Introduction}
+Image captioning maps visual content to a short natural-language description. We compare a CNN--LSTM merge decoder with a spatial-attention variation, using greedy and beam decoding and corpus BLEU against human references.
+
+\section{Problem Statement}
+Given an image and a caption prefix, predict the next token and generate a caption. Evaluation uses all five references per held-out test image; BLEU measures n-gram overlap, while distinct-word counts and visual inspection help reveal repetitive or ungrounded outputs.
+
+\section{Dataset Used}
+Flickr8k pairs photographs with five human captions per image [1]. We used the uploaded Colab notebook's saved run outputs. Its runtime metadata identifies a T4 GPU; the first output reports Python 3.13.16, PyTorch 2.14.1+cu130, and CUDA. The local CPU-only run was not treated as a training result.
+
+\section{Dataset Statistics}
+\begin{table}[!t]
+\caption{Flickr8k counts and caption vocabulary.}
+\label{tab:c3stats}\centering\scriptsize
+\begin{tabular}{lr}
+\toprule
+Statistic & Value\\
+\midrule
+Images / captions & 8,091 / 40,455\\
+Captions per image & 5\\
+Train / validation / test images & 6,000 / 1,000 / 1,091\\
+Train / validation / test captions & 30,000 / 5,000 / 5,455\\
+Vocabulary before / after min-count 5 & 7,469 / 2,553\\
+Vocabulary incl. four special tokens & 2,557\\
+Maximum caption length & 39 tokens\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methodology}
+\subsection{Learning Setting}
+The frozen ImageNet ResNet-50 layer-4 map (2,048 channels, $7\times7$ locations) was cached once per image. Model 1 mean-pools the map, projects image features, embeds the caption prefix, and uses an LSTM before merging to vocabulary logits. Model 2 attends over the 49 spatial locations with an LSTMCell decoder [2], [3].
+\subsection{Data Split Approach}
+Seed 42 split by image into 6,000/1,000/1,091 train/validation/test images; all five captions for each image stayed together. Vocabulary frequencies were computed on training captions only. Evaluation compared greedy, beam-3, and beam-5 decoding on the same test images against all five references.
+\subsection{Parameter Settings}
+Both models used the same tokenizer and vocabulary, $\langle$pad$\rangle$, $\langle$unk$\rangle$, $\langle$start$\rangle$, and $\langle$end$\rangle$ tokens, maximum length 39, Adam at learning rate 0.001, batch size 64, at most 20 epochs, and validation-loss early stopping with patience 3. No parameter grid was searched.
+
+\section{Results and Analysis}
+The feature cache took 61.5 s. On the reported CUDA/T4 run, Model 1 trained 216.7 s and selected epoch 4 (validation loss 2.6451; stopped at epoch 7); Model 2 trained 362.1 s and selected epoch 2 (2.7353; stopped at epoch 5). Training loss continued to fall after validation loss began rising, consistent with overfitting; early stopping retained each best-validation checkpoint.
+
+\begin{table*}[!t]
+\caption{Test corpus BLEU and distinct generated vocabulary (1,091 images; all five references).}
+\label{tab:c3bleu}\centering\scriptsize
+\begin{tabular}{lrrrrr}
+\toprule
+Decoder & BLEU-1 & BLEU-2 & BLEU-3 & BLEU-4 & Distinct words\\
+\midrule
+Merge, greedy & 0.5674 & 0.3897 & 0.2553 & 0.1660 & 465\\
+Merge, beam 3 & 0.6023 & 0.4198 & 0.2865 & 0.1947 & 430\\
+Merge, beam 5 & 0.6130 & 0.4309 & 0.2972 & 0.2040 & 438\\
+Attention, greedy & 0.6027 & 0.4129 & 0.2748 & 0.1810 & 352\\
+Attention, beam 3 & 0.6360 & 0.4490 & 0.3090 & 0.2094 & 346\\
+Attention, beam 5 & 0.6416 & 0.4555 & 0.3157 & 0.2160 & 347\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Beam search increased BLEU at every order for both models; attention with beam 5 had the best BLEU-4 (0.2160). However, distinct-word counts fell from greedy for both beam widths. In the notebook's six high/low examples, two different climbing images both receive ``a man is rock climbing,'' showing that a generic caption can still overlap strongly with references. Word counts for number, colour, action, and gender cues are inspection prompts, not error rates or evidence of bias. Visual review found repeated white-shirt descriptions in a group image, a basketball caption that missed the action, and a generic crowd caption that omitted the central group activity. BLEU does not measure image grounding or factual correctness [4].
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../../figures/c3_training_loss_curves.png}
+\caption{Token cross-entropy by epoch. Validation loss selects the checkpoint; both train curves continue downward after their validation minima.}
+\label{fig:c3loss}
+\end{figure}
+\section{Conclusion}
+Attention with beam-5 produced the highest test BLEU, while examples exposed generic and visually incomplete captions. The small dataset and overlap-based metric limit claims about caption quality; validation-loss early stopping reduced, but did not eliminate, overfitting.
+
+\clearpage
+\section{AI Use Disclosure}
+OpenAI Codex assisted with the C3 notebook code and Markdown, debugging, result interpretation, report wording, and LaTeX layout. The Colab-exported notebook with saved training/evaluation outputs was supplied by the student and checked against its code; this environment did not rerun GPU training. The student should independently verify the run, figures, values, and explanations and be able to explain them. No result was added beyond the saved outputs.
+
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{flickr} adityajn105, ``Flickr 8k Dataset,'' Kaggle. [Online]. Available: \url{https://www.kaggle.com/datasets/adityajn105/flickr8k}.
+\bibitem{resnet} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep Residual Learning for Image Recognition,'' in \emph{Proc. CVPR}, 2016.
+\bibitem{lstm} S. Hochreiter and J. Schmidhuber, ``Long Short-Term Memory,'' \emph{Neural Computation}, vol. 9, no. 8, pp. 1735--1780, 1997.
+\bibitem{bleu} K. Papineni, S. Roukos, T. Ward, and W.-J. Zhu, ``BLEU: a method for automatic evaluation of machine translation,'' in \emph{Proc. ACL}, 2002.
+\end{thebibliography}
+\end{document}

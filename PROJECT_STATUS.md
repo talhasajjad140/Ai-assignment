@@ -8,7 +8,7 @@
 - Environment: Windows; Python 3.14.3 is installed. Assignment recommends Python 3.11.
 - GitHub CLI is not installed. User supplied GitHub username `talhasajjad140` and repository `https://github.com/talhasajjad140/Ai-assignment.git`. Configured local author as `Talha Sajjad` / `talhasajjad140@gmail.com`; pushed Phase 0 commit `3b880e3` to `main`, which tracks `origin/main`. Push succeeded. Repository visibility is not verified from this environment.
 - Student details confirmed: Talha Sajjad, roll number 70175964, section B.
-- Latest full local notebook validation (Phase 5): A1, B3, and C3 each restarted and executed top-to-bottom under Python 3.14.3 with no notebook errors. A1/B3 results still match the report values. C3 ran its captions-only preparation and synthetic shape checks; image training correctly remained pending without the image archive and CUDA.
+- Latest validation: A1 and B3 ran top-to-bottom locally under Python 3.14.3 with no notebook errors, and their results still match their reports. The user supplied a Colab-exported C3 notebook with saved T4 training/evaluation outputs; it was inspected but not replayed locally because the image archive and CUDA are unavailable here.
 
 ## Phase 1 — A1 Breast Cancer Diagnosis
 - Implemented and executed `A1_Breast_Cancer/A1_notebook.ipynb` using `load_breast_cancer()`; no raw dataset downloaded.
@@ -31,29 +31,30 @@
 - Three-class test: accuracy 0.8154, macro-F1 0.6512, weighted-F1 0.8294; negative/neutral/positive recalls were 0.6085 / 0.5590 / 0.8850. This uses different labels than the five-class task.
 - Printed three sanitized test errors with plausible, non-causal explanations. Phase 4 B3 report compiled as a two-column IEEE conference-style PDF; main content is on pages 1–2 and AI disclosure/references are on page 3. Editable LaTeX source is in `B3_Clothing_Reviews/report/source/`. Student review of code, error explanations, and examples remains necessary.
 
-## Phase 3 — C3 Image Captioning (GPU run pending)
+## Phase 3 — C3 Image Captioning (Colab run outputs supplied)
 - Checked local hardware: PyTorch 2.12.0+cpu, no CUDA/GPU. Did not download the 1.12 GB image archive or claim local training.
 - Downloaded only the official Kaggle `captions.txt` archive to local ignored data for preparation validation; images are not present locally and raw captions are ignored by Git.
 - Executed C3 notebook preparation cells successfully: verified 8,091 image IDs, 40,455 captions, exactly five captions per image; generated disjoint 6,000/1,000/1,091 image-level splits (seed 42).
 - Training-only vocabulary: 7,469 lexical tokens before minimum frequency 5; 2,553 after threshold (2,557 including four special tokens). Maximum sequence length is 39 including start/end.
 - Defined frozen ImageNet ResNet-50 feature caching, merge LSTM, spatial-attention LSTM, early stopping/checkpointing, greedy/beam decoding, corpus BLEU, diversity, and six-image error examples. Both decoder forward shapes passed a synthetic tensor sanity check.
 - Local notebook run executed all 7 code cells with no errors and saved the caption-length figure. The training cell correctly reports training pending because the image directory is absent and no CUDA device is available.
-- **Phase 3 is not complete until the full Colab GPU run produces actual losses, training times, BLEU scores, diversity values, and six image examples.**
+- User supplied the Colab-exported notebook at `C3_Image_Captioning/C3_notebook.ipynb`. Saved outputs report a T4 runtime, Python 3.13.16, PyTorch 2.14.1+cu130, 8,091 aligned images, a 61.5-second feature-cache run, both training histories/times, BLEU-1 through BLEU-4 for six decoder combinations, distinct-word counts, and six image examples. No error output blocks are present. Most code cells have `execution_count=null`; this workspace did not independently repeat the GPU run, and the optional downloaded `output_results.zip` was not supplied.
+- The local preparation notebook was replaced with the Colab-exported notebook after confirming that its main model/training/evaluation code matches the prepared pipeline. The loss plot was corrected to label epochs 1-based and regenerated from the notebook's saved loss logs. A report-ready six-example montage and caption-length plot were saved under `C3_Image_Captioning/figures/`; the original Colab montage remains embedded in the notebook.
 
-## Phase 4 — Reports (partial; C3 pending)
-- Generated A1 and B3 report PDFs and retained editable LaTeX sources. Both use IEEE conference two-column A4 layout, include tables and figures, and place the main report on the first two pages with AI disclosure and references on page 3.
-- Compiled both PDFs with Tectonic and checked extracted page text and page counts. C3 report is pending actual GPU-run outputs; no placeholder results were written.
-- Updated `AI_DISCLOSURE.md` and included task-specific disclosure text in A1/B3 PDFs. The student still needs to independently review the content.
+## Phase 4 — Reports
+- Generated all three report PDFs and retained editable LaTeX sources. All use IEEE conference two-column A4 layout, include tables and figures, and place main content on pages 1–2 with AI disclosure/references on page 3.
+- Compiled the C3 report from the uploaded notebook outputs and checked BLEU, training time, selected epochs, and loss values against those outputs. No C3 metrics were inferred or supplied from memory.
+- Updated `AI_DISCLOSURE.md` and included task-specific disclosure text in all three PDFs. Student review of code, run provenance, figures, interpretations, and reports remains necessary.
 
 ## Phase 5 — Final QA (partial)
-- Restarted and executed all three notebooks from top to bottom. A1 used the built-in sklearn dataset; B3 used its local ignored CSV; C3 used the local captions-only file. All code cells have saved outputs and none ended in an exception.
-- Rechecked report page counts and section placement. A1 and B3 remain three pages each, with main content on pages 1–2 and disclosure/references on page 3. Their reported result values match the latest notebook outputs.
-- Checked required task folders, dataset instructions, report sources/PDFs for A1/B3, and figure artifacts. Confirmed the local B3 CSV and C3 captions are ignored and not tracked.
-- Updated the root README with working relative links, dataset sources/instructions, setup steps, AI disclosure, and actual completion limitations. Added the Kaggle CLI to direct dependencies because the C3 data instructions use it.
-- Phase 5 remains incomplete: C3 GPU results and report are unavailable; student review is outstanding; the existing history does not yet satisfy five meaningful commits per task.
+- Restarted and executed A1 and B3 top-to-bottom locally without errors; their report values match current saved notebook outputs. Reviewed all saved C3 Colab outputs and matched report metrics/settings to source cells; did not rerun GPU training locally.
+- Rechecked report page counts and section placement. A1, B3, and C3 are three pages each, with main content on pages 1–2 and disclosure/references on page 3. C3 PDF values match the uploaded notebook's saved output text.
+- Checked task folders, data instructions, report sources/PDFs, and figure artifacts. Confirmed local B3 data and C3 captions are ignored and not tracked.
+- Updated the root README with links to all three notebooks/reports, dataset sources/instructions, setup steps, and current limitations. Added Kaggle CLI to direct dependencies because C3 download instructions use it.
+- Phase 5 remains incomplete: C3's original Colab run/output archive is not retained locally and its notebook export lacks most execution-count metadata; student review is outstanding; task-specific history remains below five meaningful commits for each task.
 
 ## Outstanding
-- Run C3 in Google Colab with a GPU and the complete Flickr8k image archive; then bring the executed notebook and generated results back into the repository.
+- Preserve the original Colab session/output archive if available for run provenance; C3 is not locally reproducible without the Flickr8k images and GPU.
 - Python 3.11 environment is not installed; only Python 3.14.3 is available. The three notebooks were rerun successfully with this environment, but Python 3.11 remains preferable to match the course recommendation.
 - Confirm repository visibility is Private in GitHub settings; GitHub CLI is unavailable here.
-- C3 Colab GPU training and its report remain outstanding. Student content review and the required five meaningful commits per task remain outstanding.
+- Student content review, independent verification of the Colab run provenance, and the required five meaningful commits per task remain outstanding.

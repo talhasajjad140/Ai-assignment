@@ -11,9 +11,9 @@
 |---|---|---|
 | A1 — Breast Cancer Diagnosis | [A1 notebook](A1_Breast_Cancer/A1_notebook.ipynb) | [A1 report PDF](A1_Breast_Cancer/report/70175964_A1_Report.pdf) |
 | B3 — Clothing Review Star Ratings | [B3 notebook](B3_Clothing_Reviews/B3_notebook.ipynb) | [B3 report PDF](B3_Clothing_Reviews/report/70175964_B3_Report.pdf) |
-| C3 — Flickr8k Image Captioning | [C3 notebook](C3_Image_Captioning/C3_notebook.ipynb) | Pending GPU training and actual evaluation results |
+| C3 — Flickr8k Image Captioning | [C3 executed notebook](C3_Image_Captioning/C3_notebook.ipynb) | [C3 report PDF](C3_Image_Captioning/report/70175964_C3_Report.pdf) |
 
-Each completed report has editable LaTeX source in its task's `report/source/` directory. A1 and B3 are implemented and executed. C3 has a Colab-ready pipeline and locally validated preparation; its image-model training and report are still pending, so this repository does not claim C3 training metrics.
+Each report has editable LaTeX source in its task's `report/source/` directory. A1 and B3 were executed locally. C3 includes a Colab-exported notebook with saved T4 training and test-evaluation outputs; the local machine did not rerun GPU training. Most code cells in that export lack execution-count metadata, so retain the original Colab run for provenance.
 
 ## Datasets
 
@@ -37,4 +37,4 @@ Open each notebook in Jupyter and run cells from top to bottom. A1 and B3 use lo
 
 AI assistance is documented in [AI_DISCLOSURE.md](AI_DISCLOSURE.md) and in each completed report. The student must review the code, outputs, figures, report values, and explanations before submission.
 
-The A1 and B3 reports are complete. C3 GPU training and reporting, final cross-task QA, and the required five meaningful commits per task remain outstanding. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for execution details and known limitations. The GitHub repository is `https://github.com/talhasajjad140/Ai-assignment`.
+All three reports are complete. Final cross-task QA, student review, and the required five meaningful commits per task remain outstanding. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for execution details and known limitations. The GitHub repository is `https://github.com/talhasajjad140/Ai-assignment`.
