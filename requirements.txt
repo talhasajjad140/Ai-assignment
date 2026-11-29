@@ -1,0 +1,12 @@
+# Python 3.11 recommended by the assignment
+jupyter
+ipykernel
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+torch
+torchvision
+nltk
+Pillow

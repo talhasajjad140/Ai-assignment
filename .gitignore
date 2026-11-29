@@ -1,0 +1,28 @@
+# Datasets and generated data
+data/
+*/data/*
+!*/data/
+!*/data/README.md
+*.csv
+*.zip
+
+# Model weights, caches, and serialized artifacts
+*.pt
+*.pth
+*.h5
+*.pkl
+*.joblib
+*.cache
+__pycache__/
+.ipynb_checkpoints/
+
+# Python environments and tooling
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Secrets
+.env
+kaggle.json
+
